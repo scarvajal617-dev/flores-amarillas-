@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PARA LA MAS HERMOSA</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(to bottom, #0a0e27 0%, #1a1f3a 50%, #2d1b4e 100%);
+            min-height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Estrellas en el fondo */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s ease-in-out infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Contenedor principal de flores */
+        .flowers-container {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 30px;
+            padding-bottom: 50px;
+        }
+
+        /* Flor individual */
+        .flower {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: growFlower 3s ease-out forwards;
+            opacity: 0;
+        }
+
+        .flower:nth-child(1) { animation-delay: 0.5s; }
+        .flower:nth-child(2) { animation-delay: 1s; }
+        .flower:nth-child(3) { animation-delay: 1.5s; }
+        .flower:nth-child(4) { animation-delay: 2s; }
+        .flower:nth-child(5) { animation-delay: 2.5s; }
+
+        @keyframes growFlower {
+            0% {
+                opacity: 0;
+                transform: scale(0) translateY(100px);
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        /* Pétalos de girasol */
+        .flower-head {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            animation: bloom 2s ease-out forwards, glow 2s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes bloom {
+            0% {
+                opacity: 0;
+                transform: scale(0) rotate(0deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px #ffd700) drop-shadow(0 0 40px #ffed4e);
+            }
+            50% {
+                filter: drop-shadow(0 0 30px #ffd700) drop-shadow(0 0 60px #ffed4e) drop-shadow(0 0 80px #ffa500);
+            }
+        }
+
+        /* Pétalos individuales */
+        .petal {
+            position: absolute;
+            width: 40px;
+            height: 70px;
+            background: linear-gradient(135deg, #fff9c4 0%, #ffed4e 50%, #ffd700 100%);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            top: 50%;
+            left: 50%;
+            transform-origin: center bottom;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        .petal:nth-child(1) { transform: translate(-50%, -100%) rotate(0deg); }
+        .petal:nth-child(2) { transform: translate(-50%, -100%) rotate(36deg); }
+        .petal:nth-child(3) { transform: translate(-50%, -100%) rotate(72deg); }
+        .petal:nth-child(4) { transform: translate(-50%, -100%) rotate(108deg); }
+        .petal:nth-child(5) { transform: translate(-50%, -100%) rotate(144deg); }
+        .petal:nth-child(6) { transform: translate(-50%, -100%) rotate(180deg); }
+        .petal:nth-child(7) { transform: translate(-50%, -100%) rotate(216deg); }
+        .petal:nth-child(8) { transform: translate(-50%, -100%) rotate(252deg); }
+        .petal:nth-child(9) { transform: translate(-50%, -100%) rotate(288deg); }
+        .petal:nth-child(10) { transform: translate(-50%, -100%) rotate(324deg); }
+
+        /* Centro del girasol */
+        .flower-center {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: radial-gradient(circle, #8b4513 0%, #654321 50%, #3e2723 100%);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.5), 0 0 20px rgba(139, 69, 19, 0.5);
+            z-index: 10;
+        }
+
+        /* Tallo */
+        .stem {
+            width: 8px;
+            height: 200px;
+            background: linear-gradient(to bottom, #7cb342 0%, #558b2f 50%, #33691e 100%);
+            border-radius: 4px;
+            position: relative;
+            transform-origin: bottom center;
+            animation: stemGrow 2.5s ease-out forwards;
+            opacity: 0;
+            box-shadow: 0 0 10px rgba(124, 179, 66, 0.3);
+        }
+
+        .flower:nth-child(1) .stem { animation-delay: 0.2s; }
+        .flower:nth-child(2) .stem { animation-delay: 0.7s; }
+        .flower:nth-child(3) .stem { animation-delay: 1.2s; }
+        .flower:nth-child(4) .stem { animation-delay: 1.7s; }
+        .flower:nth-child(5) .stem { animation-delay: 2.2s; }
+
+        @keyframes stemGrow {
+            0% {
+                opacity: 0;
+                height: 0;
+            }
+            100% {
+                opacity: 1;
+                height: 200px;
+            }
+        }
+
+        /* Hojas del tallo */
+        .leaf {
+            position: absolute;
+            width: 40px;
+            height: 20px;
+            background: linear-gradient(135deg, #9ccc65 0%, #7cb342 50%, #558b2f 100%);
+            border-radius: 0 50% 0 50%;
+            opacity: 0;
+            animation: leafGrow 1.5s ease-out forwards;
+            box-shadow: 0 0 5px rgba(124, 179, 66, 0.3);
+        }
+
+        .leaf-left {
+            left: -35px;
+            transform-origin: right center;
+        }
+
+        .leaf-right {
+            right: -35px;
+            transform: scaleX(-1);
+            transform-origin: left center;
+        }
+
+        .stem .leaf:nth-child(1) { 
+            top: 60%; 
+            animation-delay: 0.5s;
+        }
+        .stem .leaf:nth-child(2) { 
+            top: 40%; 
+            animation-delay: 0.7s;
+        }
+
+        @keyframes leafGrow {
+            0% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Texto */
+        .message {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #fff;
+            font-family: 'Georgia', serif;
+            font-size: 2.5rem;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.5);
+            opacity: 0;
+            animation: fadeIn 2s ease-out 5s forwards;
+            z-index: 100;
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; transform: translate(-50%, -50%) translateY(20px); }
+            100% { opacity: 1; transform: translate(-50%, -50%) translateY(0); }
+        }
+
+        /* Estrellas fugaces */
+        .shooting-star {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, white);
+            animation: shooting 3s ease-in-out infinite;
+            opacity: 0;
+        }
+
+        @keyframes shooting {
+            0% {
+                opacity: 0;
+                transform: translateX(0) translateY(0);
+            }
+            10% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(-500px) translateY(300px);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo de estrellas -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Estrellas fugaces -->
+    <div class="shooting-star" style="top: 10%; right: 10%; animation-delay: 0s;"></div>
+    <div class="shooting-star" style="top: 20%; right: 30%; animation-delay: 2s;"></div>
+    <div class="shooting-star" style="top: 5%; right: 60%; animation-delay: 4s;"></div>
+
+    <!-- Mensaje -->
+    <div class="message">
+        💛 FLORES PARA LA MAS HERMOSA 💛
+    </div>
+
+    <!-- Contenedor de flores -->
+    <div class="flowers-container">
+        <!-- Flor 1 -->
+        <div class="flower">
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf leaf-left"></div>
+                <div class="leaf leaf-right"></div>
+            </div>
+        </div>
+
+        <!-- Flor 2 -->
+        <div class="flower">
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf leaf-left"></div>
+                <div class="leaf leaf-right"></div>
+            </div>
+        </div>
+
+        <!-- Flor 3 -->
+        <div class="flower">
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf leaf-left"></div>
+                <div class="leaf leaf-right"></div>
+            </div>
+        </div>
+
+        <!-- Flor 4 -->
+        <div class="flower">
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf leaf-left"></div>
+                <div class="leaf leaf-right"></div>
+            </div>
+        </div>
+
+        <!-- Flor 5 -->
+        <div class="flower">
+            <div class="flower-head">
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="petal"></div>
+                <div class="flower-center"></div>
+            </div>
+            <div class="stem">
+                <div class="leaf leaf-left"></div>
+                <div class="leaf leaf-right"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generar estrellas aleatorias en el fondo
+        const starsContainer = document.getElementById('stars');
+        const numberOfStars = 100;
+
+        for (let i = 0; i < numberOfStars; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            // Posición aleatoria
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            
+            // Tamaño aleatorio
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            
+            // Animación con delay aleatorio
+            star.style.animationDelay = Math.random() * 2 + 's';
+            
+            starsContainer.appendChild(star);
+        }
+    </script>
+</body>
+</html>
